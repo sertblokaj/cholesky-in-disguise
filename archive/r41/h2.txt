@@ -1,0 +1,21 @@
+PART C. i.i.d. shocks, no volatility structure. Truth +0.40 / -0.60; symmetric root -0.07 / -0.09
+  tail index  inf | coefficients -0.08 / -0.08 | to truth  26.3 deg | to symmetric root   0.3 deg
+  tail index   10 | coefficients +0.04 / -0.22 | to truth  19.4 deg | to symmetric root   7.3 deg
+  tail index    5 | coefficients +0.20 / -0.39 | to truth  10.7 deg | to symmetric root  16.2 deg
+  tail index    4 | coefficients +0.28 / -0.47 | to truth   6.4 deg | to symmetric root  20.3 deg
+  tail index    3 | coefficients +0.37 / -0.57 | to truth   1.4 deg | to symmetric root  24.8 deg
+
+PART D. Gaussian shocks; persistent volatility states (expected duration 40) with variance ratio `ratio`.
+Entries: angle to truth in deg (coefficients). The truth is +0.40 / -0.60.
+  shock 1 only                     centered | 1: 26.1 (-0.07/-0.08) | 1.5: 23.0 (-0.02/-0.15) | 2: 19.1 (+0.05/-0.23) | 3: 13.8 (+0.14/-0.34) | 4: 11.1 (+0.19/-0.39) | 8:  7.2 (+0.26/-0.47) | 16:  5.6 (+0.29/-0.50)
+  shock 1 only                     lagged   | 1:  2.7 (+0.35/-0.55) | 1.5:  0.5 (+0.39/-0.59) | 2:  0.2 (+0.40/-0.60) | 3:  0.3 (+0.41/-0.61) | 4:  0.0 (+0.40/-0.60) | 8:  0.3 (+0.39/-0.60) | 16:  0.1 (+0.40/-0.60)
+  shock 2 only                     centered | 1: 25.9 (-0.07/-0.09) | 1.5: 22.2 (-0.01/-0.16) | 2: 16.7 (+0.09/-0.26) | 3:  8.1 (+0.24/-0.43) | 4:  5.4 (+0.30/-0.48) | 8:  2.6 (+0.35/-0.54) | 16:  1.4 (+0.38/-0.57)
+  shock 2 only                     lagged   | 1:  6.3 (+0.28/-0.48) | 1.5:  0.4 (+0.39/-0.59) | 2:  0.8 (+0.42/-0.62) | 3:  0.4 (+0.39/-0.59) | 4:  0.3 (+0.39/-0.59) | 8:  0.1 (+0.40/-0.60) | 16:  0.1 (+0.40/-0.60)
+  both shocks, independent states  centered | 1: 26.3 (-0.08/-0.08) | 1.5: 20.1 (+0.03/-0.20) | 2: 14.5 (+0.13/-0.31) | 3: 10.8 (+0.19/-0.38) | 4:  9.1 (+0.23/-0.42) | 8:  6.9 (+0.27/-0.46) | 16:  6.1 (+0.28/-0.47)
+  both shocks, independent states  lagged   | 1: 20.2 (+0.90/-1.07) | 1.5:  0.9 (+0.38/-0.58) | 2:  1.2 (+0.38/-0.58) | 3:  0.6 (+0.39/-0.59) | 4:  0.1 (+0.40/-0.60) | 8:  0.1 (+0.40/-0.60) | 16:  0.3 (+0.41/-0.61)
+
+PART E. First-order formula W = I + Omega against the exact minimiser (both shocks, independent states, centered)
+  ratio  4 | exact off-diagonals -0.1545, +0.1503 | first-order -0.1568, +0.1525 | exact angle to truth 8.90, first-order 9.02 | strength kappa_12 kappa_21 - 1 = 0.143
+  ratio  8 | exact off-diagonals -0.1250, +0.1195 | first-order -0.1262, +0.1206 | exact angle to truth 7.13, first-order 7.20 | strength kappa_12 kappa_21 - 1 = 0.211
+  ratio 16 | exact off-diagonals -0.1082, +0.1027 | first-order -0.1089, +0.1032 | exact angle to truth 6.15, first-order 6.19 | strength kappa_12 kappa_21 - 1 = 0.254
+  ratio  8 (t5) | exact off-diagonals -0.0804, +0.0770 | first-order -0.0807, +0.0774 | exact angle to truth 4.65, first-order 4.67 | strength kappa_12 kappa_21 - 1 = 0.262

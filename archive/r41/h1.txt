@@ -1,0 +1,27 @@
+PART A. One-variable rules, R regimes from quantiles of the K-date rolling variance of u1. True B = [[1, .5], [.3, 1]]
+  K= 1, R=2 | to Cholesky(u1 first)  0.01 deg | to truth  26.6 deg
+  K= 1, R=3 | to Cholesky(u1 first)  0.04 deg | to truth  26.6 deg
+  K= 1, R=4 | to Cholesky(u1 first)  0.01 deg | to truth  26.6 deg
+  K= 1, R=6 | to Cholesky(u1 first)  0.03 deg | to truth  26.6 deg
+  K=21, R=2 | to Cholesky(u1 first)  0.17 deg | to truth  26.7 deg
+  K=21, R=3 | to Cholesky(u1 first)  0.23 deg | to truth  26.8 deg
+  K=21, R=4 | to Cholesky(u1 first)  0.02 deg | to truth  26.5 deg
+  K=21, R=6 | to Cholesky(u1 first)  0.03 deg | to truth  26.5 deg
+
+PART B. Four-regime rule on both variables. Standardised coefficients c1, c2 (u2 on u1, u1 on u2, each in s.d. units);
+prediction of symmetric orthogonalisation: both = tan(0.5 asin(rho)).
+RS-like truth, coefficients +0.40 / -0.60: residual correlation -0.159, prediction -0.080; truth in s.d. units +0.433 / -0.554
+  K= 1, threshold median | shares 0.25 0.25 0.25 0.25 | c1 -0.034, c2 -0.034 | to symmetric root  2.85 deg | to truth  28.9 | to Cholesky 1 / 2:   6.6 /   7.7
+  K= 1, threshold sd     | shares 0.78 0.10 0.10 0.02 | c1 -0.064, c2 -0.062 | to symmetric root  1.09 deg | to truth  27.1 | to Cholesky 1 / 2:   5.0 /   5.9
+  K=30, threshold median | shares 0.25 0.25 0.25 0.25 | c1 -0.076, c2 -0.081 | to symmetric root  0.22 deg | to truth  25.9 | to Cholesky 1 / 2:   5.0 /   4.8
+  K=30, threshold sd     | shares 0.71 0.13 0.13 0.03 | c1 -0.080, c2 -0.079 | to symmetric root  0.07 deg | to truth  26.1 | to Cholesky 1 / 2:   4.9 /   4.9
+truth [[1, .5], [.3, 1]]: residual correlation +0.685, prediction +0.397; truth in s.d. units +0.321 / +0.467
+  K= 1, threshold median | shares 0.31 0.19 0.19 0.31 | c1 +0.211, c2 +0.211 | to symmetric root 10.25 deg | to truth  13.8 | to Cholesky 1 / 2:  21.5 /  23.5
+  K= 1, threshold sd     | shares 0.81 0.07 0.07 0.05 | c1 +0.345, c2 +0.344 | to symmetric root  2.77 deg | to truth   6.3 | to Cholesky 1 / 2:  20.2 /  17.9
+  K=30, threshold median | shares 0.33 0.17 0.17 0.33 | c1 +0.392, c2 +0.392 | to symmetric root  0.26 deg | to truth   3.8 | to Cholesky 1 / 2:  22.8 /  20.1
+  K=30, threshold sd     | shares 0.75 0.10 0.10 0.06 | c1 +0.394, c2 +0.393 | to symmetric root  0.17 deg | to truth   3.7 | to Cholesky 1 / 2:  22.8 /  20.2
+recursive truth [[1, 0], [.8, 1]]: residual correlation +0.625, prediction +0.351; truth in s.d. units +0.625 / +0.000
+  K= 1, threshold median | shares 0.30 0.20 0.20 0.30 | c1 +0.178, c2 +0.178 | to symmetric root 11.37 deg | to truth  25.8 | to Cholesky 1 / 2:  25.8 /  18.1
+  K= 1, threshold sd     | shares 0.80 0.08 0.08 0.04 | c1 +0.300, c2 +0.300 | to symmetric root  3.19 deg | to truth  17.7 | to Cholesky 1 / 2:  17.7 /  21.0
+  K=30, threshold median | shares 0.31 0.19 0.19 0.31 | c1 +0.346, c2 +0.347 | to symmetric root  0.32 deg | to truth  15.2 | to Cholesky 1 / 2:  15.2 /  23.9
+  K=30, threshold sd     | shares 0.74 0.10 0.10 0.05 | c1 +0.348, c2 +0.347 | to symmetric root  0.16 deg | to truth  15.2 | to Cholesky 1 / 2:  15.2 /  24.0
