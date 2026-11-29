@@ -1,0 +1,23 @@
+regime | share | sd(i) bp | sd(s) % | correlation | variance ratio to regime 1: i, s
+  1 | 0.902 |  4.75 | 0.724 | -0.076 |  1.00,  1.00
+  2 | 0.031 |  6.12 | 1.573 | +0.287 |  1.65,  4.72
+  3 | 0.026 | 15.25 | 2.131 | +0.120 | 10.29,  8.67
+  4 | 0.041 | 10.29 | 0.683 | -0.351 |  4.69,  0.89
+pooled: var(i) 0.00319, var(s) 0.6863, cov -0.00150, correlation -0.032; OLS slope of i on s -0.00219; OLS slope of s on i -0.470
+
+Replication of their estimator from the published moments (two shocks change variance across three regimes):
+joint diagonalisation of the two covariance differences; the two roots are the candidate values of beta
+  regimes 1-2-3: roots (i-response per unit of s) -0.88983 and +0.01606   [paper: 1-2-3 0.021386; 1-2-4 0.021051; 1-3-4 0.027292]
+  regimes 1-2-4: roots (i-response per unit of s) -0.41351 and +0.01670   [paper: 1-2-3 0.021386; 1-2-4 0.021051; 1-3-4 0.027292]
+  regimes 1-3-4: roots (i-response per unit of s) -0.42552 and +0.02212   [paper: 1-2-3 0.021386; 1-2-4 0.021051; 1-3-4 0.027292]
+  regimes 2-3-4: roots (i-response per unit of s) -0.64841 and +0.01994   [paper: 1-2-3 0.021386; 1-2-4 0.021051; 1-3-4 0.027292]
+
+Two-regime (no common shock) estimates, columns of B as (i, s) impact vectors:
+  regimes 1-2: variance ratios 1.41, 5.13 | i per unit s (stock-type shock) +0.01800 | s per unit i (rate-type shock) -5.221
+  regimes 1-3: variance ratios 7.59, 11.66 | i per unit s (stock-type shock) -0.04446 | s per unit i (rate-type shock) +9.641
+  regimes 1-4: variance ratios 0.78, 4.72 | i per unit s (stock-type shock) +0.00611 | s per unit i (rate-type shock) -2.557
+
+Four-regime Gaussian quasi-ML on the published moments (two shocks, no common shock):
+  shock 1: impact (i, s) direction: i per unit s -0.31817 ; s per unit i -3.143 ; variance by regime 1.00 1.46 9.71 4.71
+  shock 2: impact (i, s) direction: i per unit s +0.00982 ; s per unit i +101.846 ; variance by regime 1.00 5.07 9.47 0.78
+Artifact benchmarks from the pooled covariance: symmetric root: i per unit s -0.00109, s per unit i -0.235; OLS (Cholesky) slopes above

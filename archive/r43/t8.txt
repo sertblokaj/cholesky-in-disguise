@@ -1,0 +1,9 @@
+design | window | median E1 beta at 0.5 / 1 / 2 s.d. | median rise (2 s.d. minus 0.5 s.d.) [10th, 90th] | share of samples with rise >= 0.022
+B: alpha -6, Gaussian, beta 0.02       | centered | +0.0149 +0.0156 +0.0153 | +0.0007 [-0.0300, +0.0256] | 0.112 (n = 178)
+B: alpha -6, Gaussian, beta 0.02       | trailing | +0.0127 +0.0145 +0.0144 | +0.0002 [-0.0316, +0.0297] | 0.156 (n = 179)
+C: alpha -6, t5, beta 0.02             | centered | +0.0169 +0.0179 +0.0173 | +0.0001 [-0.0257, +0.0200] | 0.096 (n = 178)
+C: alpha -6, t5, beta 0.02             | trailing | +0.0150 +0.0158 +0.0169 | -0.0002 [-0.0256, +0.0165] | 0.094 (n = 170)
+D: alpha -6, short states, beta 0.02   | centered | +0.0159 +0.0164 +0.0162 | -0.0000 [-0.0251, +0.0182] | 0.086 (n = 197)
+D: alpha -6, short states, beta 0.02   | trailing | +0.0091 +0.0098 +0.0060 | -0.0032 [-0.0300, +0.0229] | 0.121 (n = 198)
+H: medium volatility, beta 0.035       | centered | +0.0160 +0.0225 +0.0235 | +0.0056 [-0.0338, +0.0301] | 0.205 (n = 195)
+H: medium volatility, beta 0.035       | trailing | +0.0158 +0.0164 +0.0181 | +0.0034 [-0.0395, +0.0245] | 0.135 (n = 193)
