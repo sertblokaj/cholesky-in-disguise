@@ -1,0 +1,6 @@
+# horse.py, n = 300, 150 replications; median |b12 error| and median column angle
+n=  300 iid t5             | centered: b12err 0.256 ang 13.3 | lagged: b12err 0.234 ang 14.2 | donut: b12err 0.217 ang 13.7 | MS-ML: b12err 0.112 ang  6.4 | ICA: b12err 0.055 ang  3.3
+n=  300 Markov minor x4    | centered: b12err 0.416 ang 29.1 | lagged: b12err 0.291 ang 17.3 | donut: b12err 0.254 ang 14.2 | MS-ML: b12err 0.068 ang  4.1 | ICA: b12err 0.116 ang  5.8
+n=  300 Markov dominant x4 | centered: b12err 0.119 ang  6.6 | lagged: b12err 0.191 ang 11.7 | donut: b12err 0.120 ang  8.4 | MS-ML: b12err 0.064 ang  4.4 | ICA: b12err 0.110 ang  6.4
+n=  300 GARCH t5           | centered: b12err 0.113 ang  7.7 | lagged: b12err 0.126 ang  8.9 | donut: b12err 0.120 ang  7.5 | MS-ML: b12err 0.057 ang  3.7 | ICA: b12err 0.042 ang  3.2
+n=  300 SV shared t5       | centered: b12err 0.157 ang 10.3 | lagged: b12err 0.201 ang 13.0 | donut: b12err 0.191 ang 13.4 | MS-ML: b12err 0.121 ang  7.2 | ICA: b12err 0.047 ang  3.6

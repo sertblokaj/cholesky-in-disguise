@@ -1,0 +1,22 @@
+# sim2.py, replications: 300 (n = 300), 200 (n = 1,000), 150 (n = 3,000); LR and HAC columns are rejection rates at 5 percent
+n=  300 iid normal         | centered: 25.8deg b12err 0.467 LR 0.72 HAC 0.88 | lagged: 20.2deg b12err 0.311 LR 0.04 HAC 0.22 | donut: 18.6deg b12err 0.313 LR 0.12 HAC 0.29
+n=  300 iid t5             | centered: 15.8deg b12err 0.287 LR 0.92 HAC 0.88 | lagged: 14.8deg b12err 0.255 LR 0.33 HAC 0.20 | donut: 13.8deg b12err 0.240 LR 0.40 HAC 0.19
+n=  300 Markov minor x4    | centered: 30.2deg b12err 0.459 LR 0.81 HAC 0.86 | lagged: 17.2deg b12err 0.288 LR 0.21 HAC 0.25 | donut: 18.2deg b12err 0.292 LR 0.32 HAC 0.30
+n=  300 Markov dominant x4 | centered:  6.4deg b12err 0.107 LR 0.99 HAC 0.98 | lagged: 13.2deg b12err 0.215 LR 0.38 HAC 0.41 | donut:  9.0deg b12err 0.142 LR 0.65 HAC 0.61
+n=  300 GARCH t5           | centered:  7.5deg b12err 0.107 LR 1.00 HAC 0.96 | lagged:  7.7deg b12err 0.111 LR 0.82 HAC 0.54 | donut:  7.7deg b12err 0.114 LR 0.88 HAC 0.61
+n=  300 GJR leverage t5    | centered:  6.7deg b12err 0.101 LR 1.00 HAC 0.91 | lagged:  7.1deg b12err 0.102 LR 0.82 HAC 0.45 | donut:  7.4deg b12err 0.106 LR 0.91 HAC 0.59
+n=  300 SV shared t5       | centered:  9.6deg b12err 0.168 LR 1.00 HAC 0.96 | lagged:  8.9deg b12err 0.148 LR 0.82 HAC 0.41 | donut:  9.6deg b12err 0.170 LR 0.88 HAC 0.54
+n= 1000 iid normal         | centered: 24.5deg b12err 0.465 LR 1.00 HAC 1.00 | lagged: 21.9deg b12err 0.332 LR 0.04 HAC 0.09 | donut: 25.5deg b12err 0.371 LR 0.10 HAC 0.09
+n= 1000 iid t5             | centered: 16.6deg b12err 0.325 LR 1.00 HAC 1.00 | lagged: 12.9deg b12err 0.213 LR 0.32 HAC 0.09 | donut: 17.5deg b12err 0.298 LR 0.38 HAC 0.07
+n= 1000 Markov minor x4    | centered: 45.2deg b12err 0.549 LR 1.00 HAC 1.00 | lagged: 15.5deg b12err 0.232 LR 0.34 HAC 0.17 | donut:  9.7deg b12err 0.168 LR 0.57 HAC 0.35
+n= 1000 Markov dominant x4 | centered:  5.3deg b12err 0.101 LR 1.00 HAC 1.00 | lagged:  5.2deg b12err 0.089 LR 0.93 HAC 0.77 | donut:  2.9deg b12err 0.052 LR 1.00 HAC 0.96
+n= 1000 GARCH t5           | centered:  6.5deg b12err 0.110 LR 1.00 HAC 0.99 | lagged:  3.7deg b12err 0.058 LR 0.99 HAC 0.83 | donut:  4.3deg b12err 0.076 LR 0.99 HAC 0.90
+n= 1000 GJR leverage t5    | centered:  4.9deg b12err 0.081 LR 1.00 HAC 0.97 | lagged:  3.5deg b12err 0.058 LR 1.00 HAC 0.79 | donut:  3.3deg b12err 0.055 LR 1.00 HAC 0.86
+n= 1000 SV shared t5       | centered:  7.4deg b12err 0.142 LR 1.00 HAC 1.00 | lagged:  8.1deg b12err 0.134 LR 1.00 HAC 0.82 | donut:  7.8deg b12err 0.136 LR 0.99 HAC 0.84
+n= 3000 iid normal         | centered: 26.9deg b12err 0.506 LR 1.00 HAC 1.00 | lagged: 20.6deg b12err 0.336 LR 0.08 HAC 0.07 | donut: 23.0deg b12err 0.390 LR 0.15 HAC 0.09
+n= 3000 iid t5             | centered: 15.7deg b12err 0.307 LR 1.00 HAC 1.00 | lagged: 10.5deg b12err 0.177 LR 0.37 HAC 0.05 | donut: 13.1deg b12err 0.222 LR 0.46 HAC 0.09
+n= 3000 Markov minor x4    | centered: 50.0deg b12err 0.899 LR 1.00 HAC 1.00 | lagged:  9.1deg b12err 0.161 LR 0.49 HAC 0.24 | donut:  6.9deg b12err 0.128 LR 0.83 HAC 0.57
+n= 3000 Markov dominant x4 | centered:  4.8deg b12err 0.097 LR 1.00 HAC 1.00 | lagged:  3.4deg b12err 0.062 LR 1.00 HAC 0.99 | donut:  2.1deg b12err 0.036 LR 1.00 HAC 1.00
+n= 3000 GARCH t5           | centered:  5.1deg b12err 0.101 LR 1.00 HAC 1.00 | lagged:  2.8deg b12err 0.045 LR 1.00 HAC 0.99 | donut:  2.3deg b12err 0.034 LR 1.00 HAC 1.00
+n= 3000 GJR leverage t5    | centered:  5.0deg b12err 0.090 LR 1.00 HAC 1.00 | lagged:  1.8deg b12err 0.032 LR 1.00 HAC 0.99 | donut:  1.8deg b12err 0.028 LR 1.00 HAC 0.99
+n= 3000 SV shared t5       | centered:  6.4deg b12err 0.125 LR 1.00 HAC 1.00 | lagged:  4.7deg b12err 0.084 LR 1.00 HAC 1.00 | donut:  4.9deg b12err 0.085 LR 1.00 HAC 1.00

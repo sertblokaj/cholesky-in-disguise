@@ -1,0 +1,5 @@
+# coverage.py, n = 3,000, 120 replications, stationary block bootstrap with mean block length 50 and 199 draws, nominal 90 percent
+n=3000 Markov minor x4    | centered: coverage 0.70, median width 1.908 | donut: coverage 0.98, median width 0.871
+n=3000 Markov dominant x4 | centered: coverage 0.06, median width 0.124 | donut: coverage 0.95, median width 0.183
+n=3000 GARCH t5           | centered: coverage 0.57, median width 0.330 | donut: coverage 0.98, median width 0.298
+n=3000 SV shared t5       | centered: coverage 0.36, median width 0.332 | donut: coverage 1.00, median width 0.848

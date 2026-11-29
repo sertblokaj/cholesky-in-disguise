@@ -1,0 +1,30 @@
+A. size in simulated i.i.d. data, n = 290, 300 samples (permutation test with 199 permutations)
+  normal | HAC chi-square test 0.170 | permutation test 0.053
+  t5     | HAC chi-square test 0.137 | permutation test 0.030
+B. countries: permutation p-value of the donut regime contrast (999 permutations)
+  AZE  | statistic   17.72 | permutation p-value 0.001
+  BRA  | statistic   14.81 | permutation p-value 0.015
+  CRI  | statistic   15.10 | permutation p-value 0.033
+  DOM  | statistic    9.09 | permutation p-value 0.081
+  DZA  | statistic    8.21 | permutation p-value 0.056
+  EGY  | statistic    6.90 | permutation p-value 0.048
+  GHA  | statistic   11.07 | permutation p-value 0.043
+  IDN  | statistic   11.68 | permutation p-value 0.025
+  IND  | statistic    9.70 | permutation p-value 0.093
+  JOR  | statistic    4.07 | permutation p-value 0.425
+  KAZ  | statistic    4.18 | permutation p-value 0.389
+  KGZ  | statistic   12.95 | permutation p-value 0.015
+  KOR  | statistic    3.86 | permutation p-value 0.432
+  LAO  | statistic   24.21 | permutation p-value 0.001
+  MAR  | statistic    6.76 | permutation p-value 0.197
+  MDA  | statistic    2.80 | permutation p-value 0.608
+  MEX  | statistic    7.21 | permutation p-value 0.145
+  MOZ  | statistic   16.21 | permutation p-value 0.011
+  NGA  | statistic    9.37 | permutation p-value 0.082
+  PAK  | statistic   16.60 | permutation p-value 0.004
+  PHL  | statistic    4.91 | permutation p-value 0.314
+  RUS  | statistic   12.01 | permutation p-value 0.028
+  TUN  | statistic    2.45 | permutation p-value 0.618
+  TUR  | statistic    8.77 | permutation p-value 0.080
+  ZMB  | statistic    9.80 | permutation p-value 0.068
+countries with p < 0.05: 11 of 25: AZE BRA CRI EGY GHA IDN KGZ LAO MOZ PAK RUS
