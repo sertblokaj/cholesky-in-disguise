@@ -1,0 +1,12 @@
+A. No genuine heteroskedasticity, normal shocks: rejection rates at 5 percent
+  n =   300 (300 samples) | placebo 0.050 | LR test 0.717
+  n =  1000 (200 samples) | placebo 0.040 | LR test 1.000
+  n =  3000 (200 samples) | placebo 0.050 | LR test 1.000
+B. Genuine heteroskedasticity (Markov state, expected duration 20): placebo / LR rejection rates
+  n =   300, variance ratio 4, dominant shock (e1) volatile | placebo 0.575 | LR test 1.000
+  n =   300, variance ratio 4, minor shock (e2) volatile    | placebo 0.040 | LR test 0.820
+  n =  3000, variance ratio 2, dominant shock (e1) volatile | placebo 0.655 | LR test 1.000
+  n =  3000, variance ratio 2, minor shock (e2) volatile    | placebo 0.095 | LR test 1.000
+C. Break-date search with no break (n = 300, trimming 15 percent, 500 samples): rejection rate
+  normal | 0.430
+  t5     | 0.836

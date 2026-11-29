@@ -1,0 +1,3 @@
+truth raw (0.40, -0.60), standardised +0.43 / -0.55 | rho -0.159 | prediction -0.080 | coefficients, mean of 6 -0.078 / -0.080 | angle to symmetric root mean 0.17 (range 0.09-0.31) | angle to truth 26.0 | tranquil share 0.713
+truth raw (0.30, 0.50), standardised +0.32 / +0.47 | rho +0.686 | prediction +0.397 | coefficients, mean of 6 +0.391 / +0.396 | angle to symmetric root mean 0.41 (range 0.22-0.64) | angle to truth 3.6 | tranquil share 0.748
+truth raw (0.80, 0.00), standardised +0.62 / +0.00 | rho +0.625 | prediction +0.351 | coefficients, mean of 6 +0.350 / +0.346 | angle to symmetric root mean 0.38 (range 0.15-0.72) | angle to truth 15.1 | tranquil share 0.741

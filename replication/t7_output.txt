@@ -1,0 +1,6 @@
+i.i.d. t5, no volatility clustering  centered | coefficients +0.21 / -0.41 | angle to truth 10.0 | samples with a regime below 10 dates (skipped) 2
+weak GARCH, normal innovations       centered | coefficients +0.12 / -0.31 | angle to truth 15.2 | samples with a regime below 10 dates (skipped) 0
+weak GARCH, t5 innovations           centered | coefficients +0.30 / -0.50 | angle to truth 5.3 | samples with a regime below 10 dates (skipped) 1
+strong GARCH, normal innovations     centered | coefficients +0.35 / -0.55 | angle to truth 2.7 | samples with a regime below 10 dates (skipped) 0
+strong GARCH, t5 innovations         centered | coefficients +0.38 / -0.58 | angle to truth 1.5 | samples with a regime below 10 dates (skipped) 8
+strong GARCH, t5 innovations         lagged   | coefficients +0.40 / -0.60 | angle to truth 1.3 | samples with a regime below 10 dates (skipped) 10
