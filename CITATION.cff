@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Cholesky in Disguise: What Identification Through Heteroskedasticity Delivers When Volatility Regimes Are Chosen From the Data"
+authors:
+  - family-names: "Huseynzade"
+    given-names: "Ismayil"
+version: "2.0"
+date-released: "2026-11-27"
+type: software
+license: MIT
+keywords:
+  - structural VAR
+  - identification through heteroskedasticity
+  - volatility regimes
+  - Cholesky decomposition
+  - independent component analysis
