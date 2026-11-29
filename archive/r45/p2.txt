@@ -1,0 +1,20 @@
+(a) their period without 19 and 20 October 1987 only (n = 3749), threshold 1 s.d.:
+    centered | regimes 1-2-3 beta +0.0097 | QML beta +0.0079
+    trailing | regimes 1-2-3 beta +0.0131 | QML beta +0.0083
+    lagged   | regimes 1-2-3 beta +0.0163 | QML beta +0.0065
+
+(b) block bootstrap, 300 draws, threshold 1 s.d. Median [10th, 90th] of beta (regimes 1-2-3); share of draws with lagged > centered
+  their period                       | centered +0.0074 [+0.0012, +0.0156] | trailing +0.0085 [-0.0072, +0.0202] | lagged +0.0219 [+0.0031, +0.0365] | lagged - centered +0.0122 [-0.0036, +0.0279], share > 0: 0.84
+  their period without Oct-Dec 1987  | centered +0.0068 [+0.0008, +0.0113] | trailing +0.0086 [+0.0028, +0.0133] | lagged +0.0126 [+0.0036, +0.0227] | lagged - centered +0.0057 [-0.0012, +0.0146], share > 0: 0.86
+  1988-1999                          | centered +0.0071 [+0.0010, +0.0120] | trailing +0.0084 [+0.0025, +0.0129] | lagged +0.0103 [+0.0017, +0.0202] | lagged - centered +0.0036 [-0.0022, +0.0107], share > 0: 0.83
+  2000-2008:11                       | centered +0.0061 [+0.0029, +0.0103] | trailing +0.0046 [-0.0091, +0.0131] | lagged +0.0046 [-0.0115, +0.0122] | lagged - centered -0.0012 [-0.0162, +0.0067], share > 0: 0.37
+
+(c) shuffle placebo, 300 draws, threshold 1 s.d. Actual vs shuffled: beta (regimes 1-2-3) and mechanical variance ratios
+  their period                       centered | actual beta +0.0131; shuffled beta median +0.0129 [-0.0130, +0.0208] | actual variance ratios 7.4 18.1 9.1 5.3 | shuffled medians 3.5 18.7 3.2 2.7
+  their period                       trailing | actual beta +0.0079; shuffled beta median +0.0115 [-0.0134, +0.0209] | actual variance ratios 5.3 17.3 10.4 4.3 | shuffled medians 3.4 19.8 3.2 2.7
+  their period without Oct-Dec 1987  centered | actual beta +0.0054; shuffled beta median +0.0065 [+0.0000, +0.0127] | actual variance ratios 4.0 4.2 5.8 3.7 | shuffled medians 2.5 2.3 2.2 2.3
+  their period without Oct-Dec 1987  trailing | actual beta +0.0111; shuffled beta median +0.0063 [-0.0004, +0.0128] | actual variance ratios 3.5 3.5 6.0 2.9 | shuffled medians 2.5 2.4 2.2 2.3
+  1988-1999                          centered | actual beta +0.0062; shuffled beta median +0.0082 [+0.0006, +0.0137] | actual variance ratios 3.9 4.5 6.7 3.8 | shuffled medians 2.6 2.3 2.2 2.4
+  1988-1999                          trailing | actual beta +0.0117; shuffled beta median +0.0085 [+0.0016, +0.0148] | actual variance ratios 4.1 2.2 5.4 2.7 | shuffled medians 2.6 2.5 2.3 2.4
+  2000-2008:11                       centered | actual beta +0.0065; shuffled beta median +0.0015 [-0.0042, +0.0073] | actual variance ratios 5.2 15.9 31.1 17.4 | shuffled medians 2.6 2.5 5.8 5.3
+  2000-2008:11                       trailing | actual beta +0.0050; shuffled beta median +0.0016 [-0.0048, +0.0073] | actual variance ratios 4.0 16.5 13.9 13.7 | shuffled medians 2.7 2.5 5.7 5.2
