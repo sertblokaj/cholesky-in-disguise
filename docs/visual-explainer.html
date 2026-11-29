@@ -1,0 +1,318 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Ismayil Huseynzade. MIT License. https://github.com/sertblokaj/cholesky-in-disguise -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cholesky in Disguise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research paper's findings, shown to economists
+   IDEA an atlas plate: each finding is one engraved figure on a deep-sea sheet
+   PICTURE live simulation: independent shocks sorted by a rolling window, regimes painted, the fake tilt and the estimate on a ruler
+   COLOUR deep sea ground, white ink, pink = usual centered window, blue = donut window, amber = ICA
+   TYPE Hanken Grotesk 300 large + Hanken Grotesk
+   LAYOUT laptop: title strip, then simulation (controls+numbers left, scatter right); phone: title, scatter, controls */
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071b30;--panel:#0e2c4b;--ink:#f3f7fb;--ink2:#a9bdd6;--rule:#24476b;--c:#e24d8b;--d:#338ced;--i:#d28e05;--g:#7d8fa8}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.deep{background:var(--deep)}
+h1{font-weight:300;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:300;font-size:clamp(26px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+p{margin:0 0 12px;max-width:66ch;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink)}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.ctl button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+.ctl button:hover{border-color:var(--ink2)}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button.c[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.ctl button.d[aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}
+.lab{font-size:14px;color:var(--ink2);margin:14px 0 2px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:14px;margin:12px 0 6px;border-top:1px solid var(--rule);padding-top:14px}
+.num b{display:block;font-weight:300;font-size:clamp(32px,4vw,46px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--ink2)}
+.verdict{font-size:17px;color:var(--ink);min-height:3.2em;margin-top:10px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sq{aspect-ratio:1/1;max-height:560px;min-height:300px}
+.ruler{min-height:96px}
+.sec{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:start;border-top:1px solid var(--rule);padding-top:clamp(24px,3vw,40px)}
+@media(min-width:900px){.sec{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.tall{min-height:380px}
+svg text{font:14px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.deep svg text{stroke:var(--deep)}
+svg .hi{fill:var(--ink);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin-top:8px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.src{font-size:13px;color:var(--ink2);margin-top:10px}
+ol.find{margin:0;padding-left:1.2em;color:var(--ink2)}
+ol.find li{margin-bottom:8px}
+footer p{font-size:14px}
+@media(max-width:600px){.fig{min-height:300px}.tall{min-height:420px}}
+</style>
+</head><body>
+
+<div class="band"><div class="wrap">
+<h1>Cholesky in disguise</h1>
+<p class="lede">When the calm and turbulent periods are picked from the same data, the sorting itself creates the pattern that the method reads as evidence. Leaving each date out of its own window removes it.</p>
+</div></div>
+
+<div class="band deep" style="padding-top:clamp(20px,3vw,36px)"><div class="wrap hero">
+<div>
+<h2>Watch the sorting manufacture a correlation</h2>
+<p>Below are 4,000 pairs of <b>independent</b> shocks. Each date is labelled turbulent (pink) or calm (blue) from a rolling variance of the first observed variable, then split at the median. Truth: shock 2 moves variable 1 by <b>0.5</b>.</p>
+<div class="lab">Data</div>
+<div class="ctl" id="dz">
+<button data-v="norm" aria-pressed="true">Normal shocks, no real volatility</button>
+<button data-v="fat">Fat tails (t3), no real volatility</button>
+<button data-v="minor">Minor shock truly volatile</button>
+</div>
+<div class="lab">Window that classifies each date</div>
+<div class="ctl" id="rz">
+<button class="c" data-v="centered" aria-pressed="true">Centered (usual)</button>
+<button class="d" data-v="donut">Donut (date left out)</button>
+<button data-v="lagged">Lagged (past only)</button>
+</div>
+<div class="lab">Window length</div>
+<div class="ctl" id="kz">
+<button data-v="5">5 days</button>
+<button data-v="21" aria-pressed="true">21 days</button>
+<button data-v="63">63 days</button>
+<button id="again">New sample</button>
+</div>
+<div class="nums">
+<div class="num"><b id="rT">+0.00</b><span>corr of true shocks, turbulent</span></div>
+<div class="num"><b id="rC">+0.00</b><span>corr of true shocks, calm</span></div>
+<div class="num"><b id="bE">0.00</b><span>estimated effect (truth 0.50)</span></div>
+</div>
+<div class="verdict" id="vd"></div>
+<p class="src">The tilts look small, but the estimator reads nothing else: a within-regime correlation of a few hundredths is enough to move the answer all the way to Cholesky. Shorter windows make the tilt larger.</p>
+</div>
+<div>
+<div class="fig sq" id="sc"></div>
+<div class="fig ruler" id="ru"></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<div class="sec">
+<div>
+<h2>Fat tails rescue the estimate, but only at extreme thresholds</h2>
+<p>With bell-shaped shocks the estimate sits <b>26.6 degrees</b> from the truth at every threshold: that is exactly the Cholesky ordering. Heavier tails pull it back, because a huge move is usually caused by one shock alone. At the thresholds people use (top 15 to 50 percent of dates), most of the error remains.</p>
+<div class="key" id="k1"></div>
+<p class="src">Exact population values, current-date rule, Student-t shocks (Table 2 of the paper).</p>
+</div>
+<div class="fig tall" id="ft"></div>
+</div>
+</div></div>
+
+<div class="band deep"><div class="wrap">
+<div class="sec">
+<div>
+<h2>Leave the date out and the bias disappears</h2>
+<p>In one very large sample (400,000 dates) the usual centered window converges to the wrong answer in every design. With the minor shock volatile it lands <b>54 degrees</b> away and flips the sign of the effect (estimate -0.52 against a true +0.50). The donut window converges to the truth, including in a leverage design that breaks the theorem's assumption.</p>
+<div class="key"><span><i style="background:var(--c)"></i>Centered window</span><span><i style="background:var(--d)"></i>Donut window</span></div>
+<p class="src">Column angle to the truth in degrees (Table 15, last column).</p>
+</div>
+<div class="fig tall" id="fd"></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<div class="sec">
+<div>
+<h2>Leaving out the date is a repair, not the winner</h2>
+<p>Error in the economic coefficient across five estimators, 1,000 observations. The donut window is never catastrophic, unlike the centered one. But <b>ICA</b>, which reads the fat tails directly, beats every data-chosen rule in every design, and a Markov-switching likelihood beats them in four of five (it is the best of all in the two Markov designs, where its model is true).</p>
+<div class="key" id="k3"></div>
+<p class="src">Median absolute error of the effect, true value 0.5; 100 samples per design (Table 16).</p>
+</div>
+<div class="fig tall" id="fh"></div>
+</div>
+</div></div>
+
+<div class="band deep"><div class="wrap">
+<div class="sec">
+<div>
+<h2>Confidence intervals around the usual estimate miss the truth</h2>
+<p>A 90 percent bootstrap interval should contain the truth 90 percent of the time. Built around the centered estimate it can contain it as rarely as <b>6 percent</b> of the time, because it is centred on a biased number. Around the donut estimate it covers 95 to 100 percent, so it errs on the safe side.</p>
+<div class="key"><span><i style="background:var(--c)"></i>Centered window</span><span><i style="background:var(--d)"></i>Donut window</span></div>
+<p class="src">3,000 observations, 120 samples per design, stationary block bootstrap (archive r55/cov_3000.txt).</p>
+</div>
+<div class="fig tall" id="fc"></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<div class="sec">
+<div>
+<h2>In Brazil and Indonesia the usual window says a depreciation lowers prices</h2>
+<p>Exchange-rate pass-through to consumer prices, monthly data 2000 to 2025. The centered window gives a <b>negative</b> pass-through in Brazil and Indonesia. The donut window, ICA and Markov switching all give a positive one. The test is not one-sided: in Egypt the donut estimate is the outlier, and in Turkey the regime contrast is not significant.</p>
+<div class="key" id="k5"></div>
+<p class="src">Table 18; p is the permutation p-value of the regime contrast with donut regimes.</p>
+</div>
+<div class="fig tall" id="fe"></div>
+</div>
+</div></div>
+
+<footer class="band deep"><div class="wrap">
+<h2>The findings in one list</h2>
+<ol class="find">
+<li><b>Any data-chosen split rotates the estimate</b> away from the truth, unless the shocks stay uncorrelated within each regime.</li>
+<li><b>With normal shocks the answer is exactly the Cholesky ordering</b>, while the usual test reports strong heteroskedasticity.</li>
+<li><b>Fat tails help slowly</b>; real volatility in the minor shock can make things worse than Cholesky.</li>
+<li><b>A shuffle placebo</b> measures how much of the regime contrast the rule creates by itself.</li>
+<li><b>In real data the damage is mixed</b>: the Rigobon-Sack sign survives, the size ranges from 0.005 to 0.025.</li>
+<li><b>The donut window is consistent</b> under sign-symmetric shocks; ICA is still more accurate.</li>
+</ol>
+<p class="src" style="margin-top:18px">Huseynzade (2026), Cholesky in Disguise, working paper v2.0. The top simulation runs live in your browser with the paper's design (impact matrix [[1, 0.5], [0.3, 1]], median split; the paper's default window is 21 days); every other figure shows numbers from the paper and its archive.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fx=(x,d=2)=>(x>=0?'+':'-')+Math.abs(x).toFixed(d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mount(el,fn){const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(W>0)el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${fn(W,H)}</svg>`};const ro=new ResizeObserver(draw);ro.observe(el);return draw}
+const B0=[[1,.5],[.3,1]],N=4000;
+let seed=7,state={d:'norm',r:'centered',k:'21'},sim=null;
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function simulate(){
+ const K=+state.k;
+ const R=rng(seed),nrm=()=>{let u=0;while(u===0)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*R())};
+ const e=[];let s=R()<.5?1:0;
+ for(let t=0;t<N;t++){let a=nrm(),b=nrm();
+  if(state.d==='fat'){const c1=nrm()**2+nrm()**2+nrm()**2,c2=nrm()**2+nrm()**2+nrm()**2;a=a/Math.sqrt(c1/3)/Math.sqrt(3);b=b/Math.sqrt(c2/3)/Math.sqrt(3)}
+  if(state.d==='minor'){if(R()<1/20)s=1-s;b*=s?Math.sqrt(8/5):Math.sqrt(2/5)}
+  e.push([a,b])}
+ const u=e.map(([a,b])=>[B0[0][0]*a+B0[0][1]*b,B0[1][0]*a+B0[1][1]*b]),q=u.map(x=>x[0]**2);
+ const v=new Array(N).fill(NaN);
+ for(let t=0;t<N;t++){let a,b;if(state.r==='lagged'){a=t-K;b=t}else{a=t-Math.floor(K/2);b=a+K}
+  if(a<0||b>N)continue;let sum=0;for(let j=a;j<b;j++)sum+=q[j];
+  v[t]=state.r==='donut'?(sum-q[t])/(K-1):sum/K}
+ const ok=v.map(x=>!isNaN(x)),vs=v.filter(x=>!isNaN(x)).sort((x,y)=>x-y),med=vs[Math.floor(vs.length/2)];
+ const w=v.map(x=>x>med?1:0);
+ const S=[[[0,0],[0,0]],[[0,0],[0,0]]],nr=[0,0],E=[[0,0,0],[0,0,0]];
+ for(let t=0;t<N;t++){if(!ok[t])continue;const k=w[t],x=u[t];nr[k]++;
+  S[k][0][0]+=x[0]*x[0];S[k][0][1]+=x[0]*x[1];S[k][1][1]+=x[1]*x[1];
+  E[k][0]+=e[t][0]**2;E[k][1]+=e[t][1]**2;E[k][2]+=e[t][0]*e[t][1]}
+ const corr=k=>E[k][2]/Math.sqrt(E[k][0]*E[k][1]);
+ const C=k=>[[S[k][0][0]/nr[k],S[k][0][1]/nr[k]],[S[k][0][1]/nr[k],S[k][1][1]/nr[k]]];
+ const A=C(0),Bm=C(1),dA=A[0][0]*A[1][1]-A[0][1]**2,iA=[[A[1][1]/dA,-A[0][1]/dA],[-A[0][1]/dA,A[0][0]/dA]];
+ const M=[[iA[0][0]*Bm[0][0]+iA[0][1]*Bm[1][0],iA[0][0]*Bm[0][1]+iA[0][1]*Bm[1][1]],[iA[1][0]*Bm[0][0]+iA[1][1]*Bm[1][0],iA[1][0]*Bm[0][1]+iA[1][1]*Bm[1][1]]];
+ const tr=M[0][0]+M[1][1],dt=M[0][0]*M[1][1]-M[0][1]*M[1][0],disc=Math.sqrt(Math.max(tr*tr/4-dt,0));
+ const vec=l=>Math.abs(M[0][1])>1e-12?[M[0][1],l-M[0][0]]:[l-M[1][1],M[1][0]];
+ const V=[vec(tr/2+disc),vec(tr/2-disc)];
+ const dV=V[0][0]*V[1][1]-V[1][0]*V[0][1];
+ const Bc=[[V[1][1]/dV,-V[0][1]/dV],[-V[1][0]/dV,V[0][0]/dV]];
+ const cols=[[Bc[0][0],Bc[1][0]],[Bc[0][1],Bc[1][1]]];
+ const j=Math.abs(cols[0][1]/cols[0][0])>Math.abs(cols[1][1]/cols[1][0])?0:1;
+ const b12=cols[j][0]/cols[j][1];
+ sim={e,w,ok,rT:corr(1),rC:corr(0),b12};
+}
+const sc=$('sc'),ru=$('ru');
+const drawSc=mount(sc,(W,H)=>{if(!sim)return'';const m=34,L=4,sx=x=>m+(x+L)/(2*L)*(W-2*m),sy=y=>H-m-(y+L)/(2*L)*(H-2*m);
+ let g=`<line x1="${sx(-L)}" x2="${sx(L)}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--rule)"/><line y1="${sy(-L)}" y2="${sy(L)}" x1="${sx(0)}" x2="${sx(0)}" stroke="var(--rule)"/>`;
+ let p0='',p1='';
+ for(let t=0;t<N;t+=2){if(!sim.ok[t])continue;const[a,b]=sim.e[t];if(Math.abs(a)>L||Math.abs(b)>L)continue;const c=`<circle cx="${sx(a).toFixed(1)}" cy="${sy(b).toFixed(1)}" r="2.2"/>`;sim.w[t]?p1+=c:p0+=c}
+ g+=`<g fill="var(--d)" opacity=".55">${p0}</g><g fill="var(--c)" opacity=".7">${p1}</g>`;
+ const ln=(r,col,lab,dy)=>{const x=3.2;return`<line x1="${sx(-x)}" y1="${sy(-x*r)}" x2="${sx(x)}" y2="${sy(x*r)}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><text x="${sx(x)-6}" y="${sy(x*r)+dy}" text-anchor="end" class="hi">${lab} ${fx(r)}</text>`};
+ g+=ln(sim.rT,'var(--c)','turbulent',-10)+ln(sim.rC,'var(--d)','calm',22);
+ g+=`<text x="${W-m}" y="${H-8}" text-anchor="end">true shock 1 (horizontal), true shock 2 (vertical)</text>`;
+ return g});
+const drawRu=mount(ru,(W,H)=>{if(!sim)return'';const m=24,lo=-1,hi=1.2,x=v=>m+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-2*m),y=H/2+6;
+ let g=`<line x1="${m}" x2="${W-m}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-width="2"/>`;
+ [-1,-.5,0,.5,1].forEach(t=>g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${y-4}" y2="${y+4}" stroke="var(--rule)"/><text x="${x(t)}" y="${y+24}" text-anchor="middle">${t}</text>`);
+ g+=`<line x1="${x(.5)}" x2="${x(.5)}" y1="${y-22}" y2="${y+6}" stroke="var(--ink)" stroke-width="2"/><text x="${x(.5)}" y="${y-28}" text-anchor="middle" class="hi">truth</text>`;
+ g+=`<line x1="${x(0)}" x2="${x(0)}" y1="${y-22}" y2="${y+6}" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="3 3"/><text x="${x(0)}" y="${y-28}" text-anchor="middle">Cholesky</text>`;
+ const col=state.r==='centered'?'var(--c)':state.r==='donut'?'var(--d)':'var(--g)';
+ g+=`<circle cx="${x(sim.b12)}" cy="${y}" r="9" fill="${col}" stroke="var(--deep)" stroke-width="3"><title>estimate ${sim.b12.toFixed(2)}</title></circle>`;
+ return g});
+function verdict(){const b=sim.b12,d=state.d,r=state.r;
+ if(r==='centered'&&d==='norm')return'The estimate lands on the Cholesky ordering (0), not the truth. The regimes contain no real volatility, yet the split makes the shocks look correlated.';
+ if(r==='centered'&&d==='minor')return'Real volatility in the minor shock fights the artifact: the estimate is pushed past Cholesky, often to the wrong sign.';
+ if(r==='centered')return'Fat tails pull the estimate part of the way back toward the truth, but much of the Cholesky artifact remains.';
+ if(d==='minor')return'The fake correlation is gone and the real volatility identifies the effect: on average the estimate is close to 0.5, though one sample still has noise. Try a new sample.';
+ return'The fake correlation is gone. With no real volatility there is nothing to identify, so the estimate is noise; the donut window does not invent an answer.'}
+function update(){simulate();$('rT').textContent=fx(sim.rT);$('rC').textContent=fx(sim.rC);$('bE').textContent=fx(sim.b12);$('vd').textContent=verdict();drawSc();drawRu()}
+function group(id,key){$(id).querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{state[key]=b.dataset.v;$(id).querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));update()})}
+group('dz','d');group('rz','r');group('kz','k');$('again').onclick=()=>{seed=(seed*48271)%2147483647;update()};
+update();
+
+/* fat tails: angle vs top share p */
+const P=[.5,.15,.05,.01,.001,.0001],T=[['Normal',[26.57,26.57,26.57,26.57,26.57,26.57]],['10',[25.98,23.79,21.26,17.18,11.56,7.18]],['6',[25.63,22.10,18.09,12.17,5.84,2.55]],['4',[25.24,20.24,14.84,8.00,2.67,.81]],['3',[24.89,18.63,12.28,5.44,1.35,.30]],['2.5',[24.63,17.49,10.64,4.10,.82,.15]]];
+$('k1').innerHTML='<span><i style="background:var(--c)"></i>Normal shocks</span><span><i style="background:var(--d)"></i>Tail index 3 (very fat)</span><span><i style="background:var(--g)"></i>Tail indices 10, 6, 4, 2.5</span>';
+mount($('ft'),(W,H)=>{const ml=44,mr=W<520?44:96,mt=16,mb=48,x=i=>ml+i/(P.length-1)*(W-ml-mr),y=v=>mt+(1-v/30)*(H-mt-mb);
+ let g='';[0,10,20,30].forEach(t=>g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${ml-8}" y="${y(t)+5}" text-anchor="end">${t}&#176;</text>`);
+ P.forEach((p,i)=>{if(W<520&&i%2)return;g+=`<text x="${x(i)}" y="${H-mb+22}" text-anchor="middle">${p<.01?(p*100)+'%':Math.round(p*100)+'%'}</text>`});
+ g+=`<text x="${(ml+W-mr)/2}" y="${H-6}" text-anchor="middle">share of dates called turbulent (more extreme to the right)</text>`;
+ T.forEach(([n,v])=>{const col=n==='Normal'?'var(--c)':n==='3'?'var(--d)':'var(--g)',sw=n==='Normal'||n==='3'?3:1.5;
+  g+=`<polyline fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" points="${v.map((a,i)=>x(i)+','+y(a)).join(' ')}"/>`;
+  v.forEach((a,i)=>g+=`<circle cx="${x(i)}" cy="${y(a)}" r="${sw>2?5:3}" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${n==='Normal'?'Normal':'tail index '+n}, top ${p100(P[i])}: ${a.toFixed(2)} degrees</title></circle>`);
+  if(W>=520&&(n==='Normal'||n==='10'||n==='3'))g+=`<text x="${W-mr+10}" y="${y(v[5])+(n==='3'?16:5)}" ${sw>2?'class="hi"':''}>${n==='Normal'?'normal':'index '+n}</text>`});
+ g+=`<text x="${x(0)+4}" y="${y(26.57)-12}" class="hi">Cholesky ordering, 26.6&#176; from the truth</text>`;
+ return g});
+function p100(p){return(p*100)+'%'}
+
+/* donut vs centered large sample */
+const D=[['Markov, minor shock volatile',54.0,.65],['Shared stochastic volatility',6.9,.33],['GARCH, t5',5.7,.57],['Markov, dominant shock volatile',4.5,.11],['GJR leverage, t5',4.4,.05]];
+mount($('fd'),(W,H)=>{const narrow=W<560,ml=narrow?12:250,mr=56,mt=10,mb=36,rh=(H-mt-mb)/D.length,x=v=>ml+v/60*(W-ml-mr);
+ let g='';[0,15,30,45,60].forEach(t=>g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${mt}" y2="${H-mb}" stroke="var(--rule)"/><text x="${x(t)}" y="${H-mb+22}" text-anchor="middle">${t}&#176;</text>`);
+ D.forEach(([n,c,d],i)=>{const yc=mt+rh*i+rh/2+(narrow?8:0);
+  g+=narrow?`<text x="${ml}" y="${yc-16}" class="hi">${esc(n)}</text>`:`<text x="${ml-12}" y="${yc+5}" text-anchor="end" class="hi">${esc(n)}</text>`;
+  g+=`<line x1="${x(d)}" x2="${x(c)}" y1="${yc}" y2="${yc}" stroke="var(--ink2)" stroke-width="2" opacity=".5"/>`;
+  g+=`<circle cx="${x(d)}" cy="${yc}" r="7" fill="var(--d)" stroke="var(--deep)" stroke-width="2"><title>donut ${d} degrees</title></circle><circle cx="${x(c)}" cy="${yc}" r="7" fill="var(--c)" stroke="var(--deep)" stroke-width="2"><title>centered ${c} degrees</title></circle>`;
+  g+=`<text x="${x(c)+12}" y="${yc+5}">${c.toFixed(1)}&#176;</text>`});
+ return g});
+
+/* horse race n=1000 */
+const HM=[['Centered','var(--c)','c'],['Lagged','var(--g)','sq'],['Donut','var(--d)','c'],['Markov-switching ML','var(--g)','tri'],['ICA','var(--i)','dia']];
+const HR=[['i.i.d. t5',[.304,.194,.264,.133,.026]],['Markov, minor volatile',[.717,.238,.209,.043,.050]],['Markov, dominant volatile',[.093,.114,.058,.029,.052]],['GARCH, t5',[.094,.056,.071,.035,.023]],['Shared SV, t5',[.137,.087,.103,.101,.025]]];
+const shape=(s,x,y,col,t)=>{const a=`fill="${col}" stroke="var(--bg)" stroke-width="2"`;const tt=`<title>${t}</title>`;
+ if(s==='sq')return`<rect x="${x-6}" y="${y-6}" width="12" height="12" ${a}>${tt}</rect>`;
+ if(s==='tri')return`<path d="M${x},${y-8}L${x+7},${y+5}L${x-7},${y+5}Z" ${a}>${tt}</path>`;
+ if(s==='dia')return`<path d="M${x},${y-8}L${x+8},${y}L${x},${y+8}L${x-8},${y}Z" ${a}>${tt}</path>`;
+ return`<circle cx="${x}" cy="${y}" r="7" ${a}>${tt}</circle>`};
+$('k3').innerHTML=HM.map(([n,c,s])=>`<span><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px">${shape(s,8,8,c,n)}</svg>${n}</span>`).join('');
+mount($('fh'),(W,H)=>{const narrow=W<560,ml=narrow?12:200,mr=20,mt=10,mb=36,rh=(H-mt-mb)/HR.length,x=v=>ml+v/.75*(W-ml-mr);
+ let g='';[0,.25,.5,.75].forEach(t=>g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${mt}" y2="${H-mb}" stroke="var(--rule)"/><text x="${x(t)}" y="${H-mb+22}" text-anchor="middle">${t}</text>`);
+ HR.forEach(([n,v],i)=>{const yc=mt+rh*i+rh/2+(narrow?8:0);
+  g+=narrow?`<text x="${ml}" y="${yc-16}" class="hi">${n}</text>`:`<text x="${ml-12}" y="${yc+5}" text-anchor="end" class="hi">${n}</text>`;
+  g+=`<line x1="${x(Math.min(...v))}" x2="${x(Math.max(...v))}" y1="${yc}" y2="${yc}" stroke="var(--rule)" stroke-width="2"/>`;
+  [0,1,3,2,4].forEach(k=>g+=shape(HM[k][2],x(v[k]),yc,HM[k][1],`${HM[k][0]}: ${v[k].toFixed(3)}`))});
+ g+=`<text x="${x(.717)}" y="${mt+rh/2+(narrow?8:0)+26+rh}" text-anchor="end"></text>`;
+ return g});
+
+/* coverage n=3000 */
+const CV=[['Markov, dominant volatile',.06,.95],['Shared SV, t5',.36,1.00],['GARCH, t5',.57,.98],['Markov, minor volatile',.70,.98]];
+mount($('fc'),(W,H)=>{const narrow=W<560,ml=narrow?12:200,mr=20,mt=24,mb=36,rh=(H-mt-mb)/CV.length,x=v=>ml+v*(W-ml-mr),bh=Math.min(16,rh/4);
+ let g='';[0,.25,.5,.75,1].forEach(t=>g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${mt}" y2="${H-mb}" stroke="var(--rule)"/><text x="${x(t)}" y="${H-mb+22}" text-anchor="middle">${t*100}%</text>`);
+ CV.forEach(([n,c,d],i)=>{const y0=mt+rh*i+rh/2+(narrow?8:0);
+  g+=narrow?`<text x="${ml}" y="${y0-bh-10}" class="hi">${n}</text>`:`<text x="${ml-12}" y="${y0+5}" text-anchor="end" class="hi">${n}</text>`;
+  g+=`<rect x="${ml}" y="${y0-bh-1}" width="${Math.max(x(c)-ml,4)}" height="${bh}" rx="4" fill="var(--c)"><title>centered ${Math.round(c*100)}%</title></rect>`;
+  g+=`<rect x="${ml}" y="${y0+1}" width="${x(d)-ml}" height="${bh}" rx="4" fill="var(--d)"><title>donut ${Math.round(d*100)}%</title></rect>`;
+  g+=`<text x="${Math.max(x(c),ml+4)+8}" y="${y0-4}" class="hi">${Math.round(c*100)}%</text>`});
+ g+=`<line x1="${x(.9)}" x2="${x(.9)}" y1="${mt-14}" y2="${H-mb}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/><text x="${x(.9)}" y="${mt-18+4}" text-anchor="end" class="hi">target 90% </text>`;
+ return g});
+
+/* emerging markets */
+const EM=[['Brazil','p = 0.015',[-.072,.032,.035,.023]],['Indonesia','p = 0.025',[-.024,.018,.025,.025]],['Egypt','p = 0.048',[.052,-.223,.034,.048]],['Turkey','p = 0.080',[-.266,.037,-.135,.033]],['Median, 25 countries','',[.043,.042,.035,.025]]];
+const EK=[['Centered','var(--c)','c'],['Donut','var(--d)','c'],['Markov-switching ML','var(--g)','tri'],['ICA','var(--i)','dia']];
+$('k5').innerHTML=EK.map(([n,c,s])=>`<span><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px">${shape(s,8,8,c,n)}</svg>${n}</span>`).join('');
+mount($('fe'),(W,H)=>{const narrow=W<560,ml=narrow?12:190,mr=20,mt=30,mb=36,rh=(H-mt-mb)/EM.length,lo=-.3,hi=.1,x=v=>ml+(v-lo)/(hi-lo)*(W-ml-mr);
+ let g=`<rect x="${ml}" y="${mt}" width="${x(0)-ml}" height="${H-mt-mb}" fill="var(--c)" opacity=".07"/>`;
+ [-.3,-.2,-.1,0,.1].forEach(t=>g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${mt}" y2="${H-mb}" stroke="${t===0?'var(--ink2)':'var(--rule)'}" stroke-width="${t===0?2:1}"/><text x="${x(t)}" y="${H-mb+22}" text-anchor="middle">${t===0?'0':t.toFixed(1)}</text>`);
+ g+=`<text x="${x(0)-8}" y="${mt-10}" text-anchor="end">depreciation lowers prices</text><text x="${x(0)+8}" y="${mt-10}">raises</text>`;
+ EM.forEach(([n,p,v],i)=>{const yc=mt+rh*i+rh/2+(narrow?8:0);
+  g+=narrow?`<text x="${ml}" y="${yc-16}" class="hi">${n}${p?'  ('+p+')':''}</text>`:`<text x="${ml-12}" y="${yc}" text-anchor="end" class="hi">${n}</text><text x="${ml-12}" y="${yc+18}" text-anchor="end">${p}</text>`;
+  g+=`<line x1="${x(Math.min(...v))}" x2="${x(Math.max(...v))}" y1="${yc}" y2="${yc}" stroke="var(--rule)" stroke-width="2"/>`;
+  [2,3,1,0].forEach(k=>g+=shape(EK[k][2],x(v[k]),yc,EK[k][1],`${n}, ${EK[k][0]}: ${fx(v[k],3)}`))});
+ return g});
+}
+</script>
+</body></html>
