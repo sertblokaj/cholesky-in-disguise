@@ -1,0 +1,73 @@
+PART A. Exact, current-date rule. |theta| = rotation away from the truth in shock space (0 = truth, 45 = worst,
+26.57 = Cholesky when there is no true heteroskedasticity). Data-space angle to truth / to Cholesky in brackets.
+turbulent share 0.50, true heteroskedasticity in shock 2 (minor in the sorting variable)
+  ratio    1: |theta| 26.57 (26.6 /  0.0) | signal +0.000, mech. diff +0.257, mech. cross +0.171 | est. variance ratios 1.00, 13.02
+  ratio  1.5: |theta| 26.61 (26.6 /  0.1) | signal -0.002, mech. diff +0.256, mech. cross +0.170 | est. variance ratios 1.02, 13.04
+  ratio    2: |theta| 26.68 (26.7 /  0.2) | signal -0.005, mech. diff +0.254, mech. cross +0.167 | est. variance ratios 1.05, 13.06
+  ratio    3: |theta| 26.84 (27.0 /  0.4) | signal -0.011, mech. diff +0.250, mech. cross +0.162 | est. variance ratios 1.11, 13.12
+  ratio    4: |theta| 26.98 (27.2 /  0.6) | signal -0.015, mech. diff +0.246, mech. cross +0.158 | est. variance ratios 1.16, 13.16
+  ratio    6: |theta| 27.18 (27.5 /  0.9) | signal -0.022, mech. diff +0.241, mech. cross +0.153 | est. variance ratios 1.24, 13.23
+  ratio    8: |theta| 27.31 (27.7 /  1.1) | signal -0.026, mech. diff +0.238, mech. cross +0.149 | est. variance ratios 1.29, 13.27
+  ratio   12: |theta| 27.48 (27.9 /  1.4) | signal -0.031, mech. diff +0.235, mech. cross +0.145 | est. variance ratios 1.36, 13.32
+  ratio   16: |theta| 27.58 (28.1 /  1.5) | signal -0.034, mech. diff +0.233, mech. cross +0.143 | est. variance ratios 1.39, 13.35
+  ratio   32: |theta| 27.75 (28.3 /  1.8) | signal -0.038, mech. diff +0.229, mech. cross +0.139 | est. variance ratios 1.46, 13.40
+  ratio   64: |theta| 27.85 (28.5 /  1.9) | signal -0.041, mech. diff +0.227, mech. cross +0.137 | est. variance ratios 1.50, 13.43
+  ratio  256: |theta| 27.94 (28.6 /  2.1) | signal -0.043, mech. diff +0.226, mech. cross +0.135 | est. variance ratios 1.53, 13.45
+  no worst point: signal + mech. diff stays at +0.182 even for ratio 1e6 (the state share caps the signal)
+turbulent share 0.50, true heteroskedasticity in shock 1 (dominant in the sorting variable)
+  ratio    1: |theta| 26.57 (26.6 /  0.0) | signal +0.000, mech. diff +0.257, mech. cross +0.171 | est. variance ratios 1.00, 13.02
+  ratio  1.5: |theta| 26.40 (26.3 /  0.2) | signal +0.007, mech. diff +0.251, mech. cross +0.170 | est. variance ratios 1.02, 13.27
+  ratio    2: |theta| 26.08 (25.9 /  0.7) | signal +0.019, mech. diff +0.238, mech. cross +0.166 | est. variance ratios 1.05, 13.75
+  ratio    3: |theta| 25.39 (24.9 /  1.7) | signal +0.045, mech. diff +0.213, mech. cross +0.158 | est. variance ratios 1.13, 14.85
+  ratio    4: |theta| 24.76 (24.0 /  2.6) | signal +0.066, mech. diff +0.190, mech. cross +0.150 | est. variance ratios 1.20, 15.91
+  ratio    6: |theta| 23.72 (22.6 /  4.0) | signal +0.097, mech. diff +0.156, mech. cross +0.138 | est. variance ratios 1.34, 17.76
+  ratio    8: |theta| 22.91 (21.5 /  5.1) | signal +0.118, mech. diff +0.131, mech. cross +0.128 | est. variance ratios 1.46, 19.30
+  ratio   12: |theta| 21.71 (20.0 /  6.6) | signal +0.143, mech. diff +0.099, mech. cross +0.115 | est. variance ratios 1.65, 21.69
+  ratio   16: |theta| 20.85 (18.9 /  7.7) | signal +0.159, mech. diff +0.078, mech. cross +0.105 | est. variance ratios 1.79, 23.50
+  ratio   32: |theta| 18.93 (16.6 /  9.9) | signal +0.186, mech. diff +0.039, mech. cross +0.087 | est. variance ratios 2.14, 27.86
+  ratio   64: |theta| 17.44 (15.0 / 11.6) | signal +0.201, mech. diff +0.014, mech. cross +0.075 | est. variance ratios 2.41, 31.66
+  ratio  256: |theta| 15.90 (13.3 / 13.2) | signal +0.215, mech. diff -0.008, mech. cross +0.064 | est. variance ratios 2.71, 36.17
+turbulent share 0.15, true heteroskedasticity in shock 2 (minor in the sorting variable)
+  ratio    1: |theta| 26.57 (26.6 /  0.0) | signal +0.000, mech. diff +0.245, mech. cross +0.163 | est. variance ratios 1.00, 7.14
+  ratio  1.5: |theta| 26.76 (26.8 /  0.3) | signal -0.002, mech. diff +0.242, mech. cross +0.162 | est. variance ratios 1.03, 7.15
+  ratio    2: |theta| 27.11 (27.4 /  0.8) | signal -0.005, mech. diff +0.237, mech. cross +0.161 | est. variance ratios 1.09, 7.17
+  ratio    3: |theta| 27.82 (28.5 /  1.9) | signal -0.010, mech. diff +0.228, mech. cross +0.159 | est. variance ratios 1.20, 7.21
+  ratio    4: |theta| 28.43 (29.4 /  2.8) | signal -0.015, mech. diff +0.220, mech. cross +0.157 | est. variance ratios 1.28, 7.24
+  ratio    6: |theta| 29.30 (30.8 /  4.2) | signal -0.021, mech. diff +0.210, mech. cross +0.155 | est. variance ratios 1.41, 7.29
+  ratio    8: |theta| 29.89 (31.7 /  5.2) | signal -0.025, mech. diff +0.204, mech. cross +0.154 | est. variance ratios 1.49, 7.33
+  ratio   12: |theta| 30.61 (32.9 /  6.4) | signal -0.029, mech. diff +0.196, mech. cross +0.152 | est. variance ratios 1.58, 7.37
+  ratio   16: |theta| 31.03 (33.6 /  7.1) | signal -0.032, mech. diff +0.192, mech. cross +0.151 | est. variance ratios 1.64, 7.40
+  ratio   32: |theta| 31.76 (34.9 /  8.3) | signal -0.036, mech. diff +0.185, mech. cross +0.150 | est. variance ratios 1.73, 7.44
+  ratio   64: |theta| 32.18 (35.6 /  9.0) | signal -0.038, mech. diff +0.181, mech. cross +0.149 | est. variance ratios 1.78, 7.47
+  ratio  256: |theta| 32.51 (36.2 /  9.6) | signal -0.040, mech. diff +0.178, mech. cross +0.148 | est. variance ratios 1.82, 7.49
+  no worst point: signal + mech. diff stays at +0.136 even for ratio 1e6 (the state share caps the signal)
+turbulent share 0.15, true heteroskedasticity in shock 1 (dominant in the sorting variable)
+  ratio    1: |theta| 26.57 (26.6 /  0.0) | signal +0.000, mech. diff +0.245, mech. cross +0.163 | est. variance ratios 1.00, 7.14
+  ratio  1.5: |theta| 25.80 (25.5 /  1.1) | signal +0.007, mech. diff +0.248, mech. cross +0.160 | est. variance ratios 1.03, 7.30
+  ratio    2: |theta| 24.43 (23.5 /  3.0) | signal +0.018, mech. diff +0.254, mech. cross +0.156 | est. variance ratios 1.08, 7.61
+  ratio    3: |theta| 21.74 (20.0 /  6.6) | signal +0.041, mech. diff +0.267, mech. cross +0.146 | est. variance ratios 1.17, 8.33
+  ratio    4: |theta| 19.63 (17.4 /  9.1) | signal +0.059, mech. diff +0.279, mech. cross +0.138 | est. variance ratios 1.22, 9.03
+  ratio    6: |theta| 16.87 (14.4 / 12.2) | signal +0.083, mech. diff +0.300, mech. cross +0.128 | est. variance ratios 1.27, 10.22
+  ratio    8: |theta| 15.28 (12.7 / 13.9) | signal +0.098, mech. diff +0.315, mech. cross +0.122 | est. variance ratios 1.27, 11.14
+  ratio   12: |theta| 13.62 (11.0 / 15.5) | signal +0.114, mech. diff +0.335, mech. cross +0.116 | est. variance ratios 1.26, 12.43
+  ratio   16: |theta| 12.81 (10.3 / 16.3) | signal +0.123, mech. diff +0.347, mech. cross +0.113 | est. variance ratios 1.24, 13.26
+  ratio   32: |theta| 11.70 ( 9.2 / 17.3) | signal +0.136, mech. diff +0.369, mech. cross +0.109 | est. variance ratios 1.19, 14.83
+  ratio   64: |theta| 11.22 ( 8.8 / 17.8) | signal +0.142, mech. diff +0.381, mech. cross +0.108 | est. variance ratios 1.16, 15.77
+  ratio  256: |theta| 10.91 ( 8.5 / 18.1) | signal +0.147, mech. diff +0.390, mech. cross +0.107 | est. variance ratios 1.14, 16.56
+
+Simulation check of Part A (n = 2,000,000, share 0.5, heteroskedasticity in shock 2): estimate vs exact B0 Q
+  ratio    2: exact theta +26.68 | estimate vs B0 Q(theta): 0.01 deg | estimate vs truth 26.8 | est. variance ratios 1.05, 13.05
+  ratio    4: exact theta +26.98 | estimate vs B0 Q(theta): 0.01 deg | estimate vs truth 27.2 | est. variance ratios 1.16, 13.15
+  ratio    8: exact theta +27.31 | estimate vs B0 Q(theta): 0.02 deg | estimate vs truth 27.7 | est. variance ratios 1.29, 13.30
+  ratio   16: exact theta +27.58 | estimate vs B0 Q(theta): 0.07 deg | estimate vs truth 28.0 | est. variance ratios 1.39, 13.31
+
+PART B. Window rules, persistent state (expected duration 20), median split, n = 2,000,000 per cell.
+|theta| from the regime contrast of the true shocks (G2 shows this equals the estimate). Lagged = window of past dates only.
+  het. in shock 2 (minor)    centered K= 5 |    1: 26.6 |  1.5: 27.0 |    2: 27.5 |    3: 29.1 |    4: 30.5 |    6: 32.7 |    8: 34.5 |   12: 36.2 |   16: 37.5 |   32: 39.4
+  het. in shock 2 (minor)    centered K=21 |    1: 26.4 |  1.5: 28.1 |    2: 30.8 |    3: 36.0 |    4: 41.8 |    6: 39.7 |    8: 34.5 |   12: 29.5 |   16: 26.4 |   32: 22.3
+  het. in shock 2 (minor)    centered K=61 |    1: 26.6 |  1.5: 28.6 |    2: 32.2 |    3: 42.0 |    4: 40.7 |    6: 30.8 |    8: 26.4 |   12: 20.8 |   16: 18.4 |   32: 15.9
+  het. in shock 2 (minor)    lagged K=21 |    1:  7.9 |  1.5:  2.9 |    2:  0.3 |    3:  0.3 |    4:  0.3 |    6:  0.4 |    8:  0.7 |   12:  0.3 |   16:  0.4 |   32:  0.0
+  het. in shock 1 (dominant) centered K= 5 |    1: 26.7 |  1.5: 25.2 |    2: 22.7 |    3: 17.8 |    4: 14.4 |    6: 10.4 |    8:  8.3 |   12:  6.1 |   16:  5.0 |   32:  3.6
+  het. in shock 1 (dominant) centered K=21 |    1: 26.2 |  1.5: 22.0 |    2: 16.1 |    3:  8.9 |    4:  6.0 |    6:  4.1 |    8:  3.5 |   12:  2.9 |   16:  2.7 |   32:  2.4
+  het. in shock 1 (dominant) centered K=61 |    1: 26.7 |  1.5: 21.2 |    2: 13.7 |    3:  7.5 |    4:  5.7 |    6:  4.2 |    8:  3.5 |   12:  3.1 |   16:  2.7 |   32:  2.6
+  het. in shock 1 (dominant) lagged K=21 |    1: 38.2 |  1.5:  2.7 |    2:  0.2 |    3:  0.8 |    4:  0.2 |    6:  0.0 |    8:  0.0 |   12:  0.2 |   16:  0.1 |   32:  0.0

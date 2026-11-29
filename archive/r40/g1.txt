@@ -1,0 +1,68 @@
+self-check t5, x = 2: exact [0.06983 0.43057 0.08416 0.20112]  Monte Carlo [0.06975 0.4308  0.08364 0.20054]
+
+(b,c) loadings a = (1, 0.5); Cholesky rotation = 26.57 deg. Columns: turbulent share p | threshold x (s.d. of a shock) | rotation theta (deg) | exact pull theta/theta_C | old pull measure (r38) | cross share | theta x^2 / K0
+tail index 10.0  (limit constant K0 = 231.0 deg)
+  p=0.5 | x=     0.72 | 25.975 | 0.978 | 0.97 | 0.716 | 0.058
+  p=0.15 | x=     1.57 | 23.785 | 0.895 | 0.85 | 0.698 | 0.255  local slope dlog(theta)/dlog(p) = 0.07 (law: 0.20)
+  p=0.05 | x=     2.22 | 21.259 | 0.800 | 0.73 | 0.676 | 0.453  local slope dlog(theta)/dlog(p) = 0.10 (law: 0.20)
+  p=0.01 | x=     3.09 | 17.183 | 0.647 | 0.55 | 0.640 | 0.710  local slope dlog(theta)/dlog(p) = 0.13 (law: 0.20)
+  p=0.001 | x=     4.35 | 11.556 | 0.435 | 0.34 | 0.584 | 0.949  local slope dlog(theta)/dlog(p) = 0.17 (law: 0.20)
+  p=0.0001 | x=     5.77 |  7.183 | 0.270 | 0.20 | 0.529 | 1.037  local slope dlog(theta)/dlog(p) = 0.21 (law: 0.20)
+  p=1e-05 | x=     7.47 |  4.322 | 0.163 | 0.12 | 0.474 | 1.044  local slope dlog(theta)/dlog(p) = 0.22 (law: 0.20)
+  p=1e-06 | x=     9.55 |  2.607 | 0.098 | 0.07 | 0.406 | 1.029  local slope dlog(theta)/dlog(p) = 0.22 (law: 0.20)
+  p=1e-08 | x=    15.36 |  0.988 | 0.037 | 0.03 | 0.229 | 1.010  local slope dlog(theta)/dlog(p) = 0.21 (law: 0.20)
+tail index 6.0  (limit constant K0 = 129.9 deg)
+  p=0.5 | x=     0.68 | 25.626 | 0.965 | 0.95 | 0.550 | 0.091
+  p=0.15 | x=     1.53 | 22.102 | 0.832 | 0.77 | 0.510 | 0.400  local slope dlog(theta)/dlog(p) = 0.12 (law: 0.33)
+  p=0.05 | x=     2.22 | 18.093 | 0.681 | 0.59 | 0.462 | 0.689  local slope dlog(theta)/dlog(p) = 0.18 (law: 0.33)
+  p=0.01 | x=     3.26 | 12.174 | 0.458 | 0.36 | 0.378 | 0.999  local slope dlog(theta)/dlog(p) = 0.25 (law: 0.33)
+  p=0.001 | x=     5.07 |  5.841 | 0.220 | 0.16 | 0.248 | 1.154  local slope dlog(theta)/dlog(p) = 0.32 (law: 0.33)
+  p=0.0001 | x=     7.57 |  2.548 | 0.096 | 0.07 | 0.137 | 1.123  local slope dlog(theta)/dlog(p) = 0.36 (law: 0.33)
+  p=1e-05 | x=    11.18 |  1.107 | 0.042 | 0.03 | 0.067 | 1.066  local slope dlog(theta)/dlog(p) = 0.36 (law: 0.33)
+  p=1e-06 | x=    16.47 |  0.494 | 0.019 | 0.01 | 0.031 | 1.031  local slope dlog(theta)/dlog(p) = 0.35 (law: 0.33)
+  p=1e-08 | x=    35.56 |  0.103 | 0.004 | 0.00 | 0.007 | 1.006  local slope dlog(theta)/dlog(p) = 0.34 (law: 0.33)
+tail index 4.0  (limit constant K0 = 95.5 deg)
+  p=0.5 | x=     0.62 | 25.235 | 0.950 | 0.93 | 0.372 | 0.102
+  p=0.15 | x=     1.45 | 20.243 | 0.762 | 0.68 | 0.316 | 0.445  local slope dlog(theta)/dlog(p) = 0.18 (law: 0.50)
+  p=0.05 | x=     2.20 | 14.836 | 0.558 | 0.46 | 0.253 | 0.749  local slope dlog(theta)/dlog(p) = 0.28 (law: 0.50)
+  p=0.01 | x=     3.50 |  8.002 | 0.301 | 0.23 | 0.159 | 1.025  local slope dlog(theta)/dlog(p) = 0.38 (law: 0.50)
+  p=0.001 | x=     6.31 |  2.671 | 0.101 | 0.08 | 0.063 | 1.114  local slope dlog(theta)/dlog(p) = 0.48 (law: 0.50)
+  p=0.0001 | x=    11.23 |  0.814 | 0.031 | 0.02 | 0.021 | 1.075  local slope dlog(theta)/dlog(p) = 0.52 (law: 0.50)
+  p=1e-05 | x=    19.98 |  0.248 | 0.009 | 0.01 | 0.006 | 1.036  local slope dlog(theta)/dlog(p) = 0.52 (law: 0.50)
+  p=1e-06 | x=    35.53 |  0.077 | 0.003 | 0.00 | 0.002 | 1.015  local slope dlog(theta)/dlog(p) = 0.51 (law: 0.50)
+  p=1e-08 | x=   112.36 |  0.008 | 0.000 | 0.00 | 0.000 | 1.002  local slope dlog(theta)/dlog(p) = 0.50 (law: 0.50)
+tail index 3.0  (limit constant K0 = 85.9 deg)
+  p=0.5 | x=     0.54 | 24.886 | 0.937 | 0.91 | 0.224 | 0.083
+  p=0.15 | x=     1.30 | 18.630 | 0.701 | 0.61 | 0.173 | 0.367  local slope dlog(theta)/dlog(p) = 0.24 (law: 0.67)
+  p=0.05 | x=     2.08 | 12.283 | 0.462 | 0.37 | 0.121 | 0.616  local slope dlog(theta)/dlog(p) = 0.38 (law: 0.67)
+  p=0.01 | x=     3.65 |  5.442 | 0.205 | 0.15 | 0.059 | 0.845  local slope dlog(theta)/dlog(p) = 0.51 (law: 0.67)
+  p=0.001 | x=     7.85 |  1.346 | 0.051 | 0.04 | 0.016 | 0.964  local slope dlog(theta)/dlog(p) = 0.61 (law: 0.67)
+  p=0.0001 | x=    16.86 |  0.300 | 0.011 | 0.01 | 0.004 | 0.992  local slope dlog(theta)/dlog(p) = 0.65 (law: 0.67)
+  p=1e-05 | x=    36.29 |  0.065 | 0.002 | 0.00 | 0.001 | 0.998  local slope dlog(theta)/dlog(p) = 0.66 (law: 0.67)
+  p=1e-06 | x=    78.16 |  0.014 | 0.001 | 0.00 | 0.000 | 1.000  local slope dlog(theta)/dlog(p) = 0.67 (law: 0.67)
+  p=1e-08 | x=   362.78 |  0.001 | 0.000 | 0.00 | 0.000 | 1.000  local slope dlog(theta)/dlog(p) = 0.67 (law: 0.67)
+tail index 2.5  (limit constant K0 = 83.5 deg)
+  p=0.5 | x=     0.43 | 24.631 | 0.927 | 0.90 | 0.125 | 0.056
+  p=0.15 | x=     1.09 | 17.488 | 0.658 | 0.57 | 0.089 | 0.251  local slope dlog(theta)/dlog(p) = 0.28 (law: 0.80)
+  p=0.05 | x=     1.83 | 10.641 | 0.401 | 0.31 | 0.056 | 0.427  local slope dlog(theta)/dlog(p) = 0.45 (law: 0.80)
+  p=0.01 | x=     3.52 |  4.099 | 0.154 | 0.11 | 0.023 | 0.610  local slope dlog(theta)/dlog(p) = 0.59 (law: 0.80)
+  p=0.001 | x=     8.78 |  0.823 | 0.031 | 0.02 | 0.005 | 0.760  local slope dlog(theta)/dlog(p) = 0.70 (law: 0.80)
+  p=0.0001 | x=    21.99 |  0.147 | 0.006 | 0.00 | 0.001 | 0.849  local slope dlog(theta)/dlog(p) = 0.75 (law: 0.80)
+  p=1e-05 | x=    55.21 |  0.025 | 0.001 | 0.00 | 0.000 | 0.905  local slope dlog(theta)/dlog(p) = 0.77 (law: 0.80)
+  p=1e-06 | x=   138.67 |  0.004 | 0.000 | 0.00 | 0.000 | 0.940  local slope dlog(theta)/dlog(p) = 0.78 (law: 0.80)
+  p=1e-08 | x=   874.94 |  0.000 | 0.000 | 0.00 | 0.000 | 0.976  local slope dlog(theta)/dlog(p) = 0.79 (law: 0.80)
+
+Gaussian check: theta = 26.565 at p = 0.5 and 26.565 at p = 0.01 (Cholesky = 26.565)
+
+(d) loadings: exact pull theta/theta_C by a2/a1 (a1 = 1). Rows: tail index, turbulent share
+            a2/a1:  0.10 |  0.25 |  0.50 |  0.75 |  0.90 |  0.99 |  1.00
+nu=4 p=0.5 :  0.89 |  0.91 |  0.95 |  0.98 |  0.99 |  1.00 |  1.00
+nu=4 p=0.15 :  0.58 |  0.64 |  0.76 |  0.89 |  0.96 |  1.00 |  1.00
+nu=4 p=0.05 :  0.36 |  0.42 |  0.56 |  0.77 |  0.91 |  0.99 |  1.00
+nu=4 p=0.01 :  0.17 |  0.20 |  0.30 |  0.52 |  0.79 |  0.98 |  1.00
+nu=4 p=0.0001 :  0.02 |  0.02 |  0.03 |  0.07 |  0.16 |  0.77 |  1.00
+nu=3 p=0.5 :  0.86 |  0.89 |  0.94 |  0.97 |  0.99 |  1.00 |  1.00
+nu=3 p=0.15 :  0.50 |  0.57 |  0.70 |  0.86 |  0.95 |  1.00 |  1.00
+nu=3 p=0.05 :  0.27 |  0.33 |  0.46 |  0.69 |  0.88 |  0.99 |  1.00
+nu=3 p=0.01 :  0.10 |  0.13 |  0.20 |  0.38 |  0.67 |  0.97 |  1.00
+nu=3 p=0.0001 :  0.00 |  0.01 |  0.01 |  0.02 |  0.06 |  0.48 |  1.00
